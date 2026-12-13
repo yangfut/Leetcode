@@ -18,3 +18,22 @@ public:
         return total_pairs - good_pairs;
     }
 };
+
+class Solution {
+public:
+    long long countBadPairs(vector<int>& nums) {
+        // j - i != nums[j] - nums[i]
+        // j - nums[j] != i - nums[i]
+        unordered_map<int,int> freq;
+        long long cnt = 0;
+        int n = nums.size();
+        for(int i = 0; i < n; ++i){
+            int val = i - nums[i];
+            ++freq[val];
+        }
+        for(auto& [_, v] : freq){
+            cnt += static_cast<long long>(v) * (n-v);
+        }
+        return cnt / 2;
+    }
+};
